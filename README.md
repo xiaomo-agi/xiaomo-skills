@@ -1,9 +1,9 @@
 # xiaomo-skills
 
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
-![Version](https://img.shields.io/badge/version-v1.1-green?style=flat-square)
+![Version](https://img.shields.io/badge/version-v1.2-green?style=flat-square)
 ![Claude-Skill](https://img.shields.io/badge/Claude-Skill-purple?style=flat-square)
-![Skills](https://img.shields.io/badge/Skills-12-orange?style=flat-square)
+![Skills](https://img.shields.io/badge/Skills-10-orange?style=flat-square)
 
 > 小mo 的 Claude Skills 开源库。让 AI 帮你整理纪要、提取待办、分析内容、远程操控 Claude Code —— 一句话的事。
 
@@ -52,7 +52,7 @@
 | 痛点 | Skill | 解决方式 |
 |---|---|---|
 | 会议纪要听完就忘 | **sentinel** | 自动扫描飞书妙记，提取待办/素材/金句 |
-| 创业/流量/内容/销售问题 | **tao 认知 OS（一套）** | 中台调度 7 个子 skill 并行诊断 |
+| 创业/流量/内容/销售问题 | **tao 认知 OS（一套）** | 中台调度 10 个子 skill 并行诊断 |
 | 电脑不在身边想用 CC | **mycc** | 飞书里发消息远程操控 Claude Code |
 
 **不是教程，是即装即用的工具**。每个 skill 复制到 `.claude/skills/` 就能用。
@@ -75,9 +75,9 @@
 | [planet-ops](./skills/planet-ops/) | 知识星球运营。冷启动七步：写合同→建货架→定分级→写模板→接通道→配巡检→记台账，附四个模板 | 「帮我开知识星球」「我的星球没人看」 | 无（能读写文件+能对话即可） |
 | [first-agent](./skills/first-agent/) | 从生活念头到第一个 AI 助理。抓念头→挖需求→建 Agent→养起来，附三模板 | 「我想做个 Agent」「帮我搭个人助理」 | 无（能对话即可） |
 
-### 🧠 涛哥认知 OS（一套 8 个）
+### 🧠 涛哥认知 OS（一套 11 个）
 
-一套完整的创业认知框架，由中台 + 7 个垂直子 skill 组成：
+一套完整的创业认知框架，由中台 + 10 个垂直子 skill 组成：
 
 | Skill | 说明 | 触发方式 |
 |---|---|---|
@@ -89,6 +89,9 @@
 | [tao-growth](./skills/tao-skill/skills/tao-growth/) | 个人成长。诊断效能/精力/拖延 | `/tao-growth` |
 | [tao-ip](./skills/tao-skill/skills/tao-ip/) | IP 品牌。诊断定位/起号/变现 | `/tao-ip` |
 | [tao-network](./skills/tao-skill/skills/tao-network/) | 人脉思维。诊断社交/混圈/关系 | `/tao-network` |
+| [tao-eq](./skills/tao-skill/skills/tao-eq/) | 情商沟通。诊断表达/说服/关系处理 | `/tao-eq` |
+| [tao-ai](./skills/tao-skill/skills/tao-ai/) | AI 时代方法论。AI 怎么用、提示词、内容工厂、判断力 | `/tao-ai` |
+| [tao-update](./skills/tao-skill/skills/tao-update/) | tao 系列自动更新。从本仓库对比版本并更新 | `/tao-update` |
 
 > 入口用 `tao`，不确定该用哪个子 skill 时直接问它。所有子 skill 都有「追问机制」—— 不急着给答案，先挖真实需求。
 
@@ -99,23 +102,24 @@
 **macOS / Linux：**
 
 ```bash
-git clone https://github.com/xiaomo-agi/xiaomo-skills.git /tmp/xiaomo-skills && \
-  cp -r /tmp/xiaomo-skills/skills/sentinel ~/.claude/skills/ && \
-  cp -r /tmp/xiaomo-skills/skills/tao-skill/skills/tao ~/.claude/skills/ && \
-  rm -rf /tmp/xiaomo-skills && echo "✅ 安装完成"
+git clone https://github.com/xiaomo-agi/xiaomo-skills.git ~/xiaomo-skills && \
+  mkdir -p ~/.claude/skills && \
+  cp -r ~/xiaomo-skills/skills/sentinel ~/.claude/skills/ && \
+  cp -r ~/xiaomo-skills/skills/tao-skill/skills/tao ~/.claude/skills/ && \
+  echo "✅ 安装完成"
 ```
 
 **Windows (PowerShell)：**
 
 ```powershell
-git clone https://github.com/xiaomo-agi/xiaomo-skills.git $env:TEMP\xiaomo-skills
-Copy-Item -Recurse $env:TEMP\xiaomo-skills\skills\sentinel $env:USERPROFILE\.claude\skills\
-Copy-Item -Recurse $env:TEMP\xiaomo-skills\skills\tao-skill\skills\tao $env:USERPROFILE\.claude\skills\
-Remove-Item -Recurse -Force $env:TEMP\xiaomo-skills
+git clone https://github.com/xiaomo-agi/xiaomo-skills.git $env:USERPROFILE\xiaomo-skills
+New-Item -ItemType Directory -Force $env:USERPROFILE\.claude\skills | Out-Null
+Copy-Item -Recurse $env:USERPROFILE\xiaomo-skills\skills\sentinel $env:USERPROFILE\.claude\skills\
+Copy-Item -Recurse $env:USERPROFILE\xiaomo-skills\skills\tao-skill\skills\tao $env:USERPROFILE\.claude\skills\
 Write-Host "✅ 安装完成"
 ```
 
-装完后，在 Claude Code 里说 **「哨兵」** 或 **`/tao`** 即可触发。
+装完后，在 Claude Code 里说 **「哨兵」** 或 **`/tao`** 即可触发。想装别的 skill，把上面路径里的 `sentinel` 换成对应目录名即可；全部 10 个的说明见 [Skills 清单](#skills-清单)。
 
 ---
 
@@ -188,25 +192,27 @@ sentinel 的精简版本：
 
 **前置条件**：Node.js 18+、一个飞书自建应用（机器人），支持 Windows / macOS / Linux
 
-### tao — 涛哥认知 OS（一套 8 个）
+### tao — 涛哥认知 OS（一套 11 个）
 
 **中台**：`tao` 分析你的问题涉及哪些维度，自动调度对应子 skill 并行诊断，综合输出统一报告。
 
 **触发**：`/tao` 或「涛哥怎么看」，描述你的问题即可。
 
-**7 个垂直子 skill**：
+**10 个垂直子 skill**：
 
 | 子 Skill | 核心能力 |
 |---|---|
-| **tao-traffic** | 13 个流量模型：占位思维、Match 法则、种子-钩子-筛子、下拉词三阶段... |
+| **tao-traffic** | 18 个流量模型：占位思维、Match 法则、种子-钩子-筛子、下拉词三阶段... |
 | **tao-content** | 选题通过性测试、算账刺激、表达 DNA、诚实边界 |
 | **tao-sell** | 算账刺激、客户分类、成交路径、反对意见处理 |
 | **tao-startup** | 六层 OS 穿透、赛道选择、模式验证、MVP 设计 |
 | **tao-growth** | 精力管理、拖延诊断、目标设定、时间利用率 |
 | **tao-ip** | 定位公式、起号路径、内容矩阵、变现模式 |
 | **tao-network** | 人脉分层、混圈策略、关系维护、资源交换 |
+| **tao-eq** | 情商沟通：表达、说服、关系处理 |
+| **tao-ai** | AI 怎么用、提示词、内容工厂、AI 写作变笨、判断力 |
 
-**关于涛哥**：二十年连续创业者，公众号《屋里涛说》、知识星球《平民创业手册》、《确定性成长》作者。微信：**tata4a**，备注"小mo推荐"，领取全套《平民创业手册》。
+**关于涛哥**：二十年连续创业者，公众号《屋里涛说》、知识星球《平民创业手册》、《确定性成长》作者。
 
 ### book-tutor — 读书陪读 AI 版
 
@@ -276,31 +282,53 @@ xiaomo-skills/
 ├── README.md                          # 本文件
 ├── LICENSE                            # MIT
 └── skills/
-    ├── sentinel/                      # 飞书妙记哨兵（完整版）
+    ├── sentinel/                      # 飞书妙记哨兵（完整版，带飞书通知）
+    │   ├── README.md
     │   ├── SKILL.md                   # 主入口
     │   ├── rules.md                   # 核心规则 + 配置变量
     │   ├── prompts.md                 # 执行流程
     │   └── SETUP.md                   # 安装配置指南
-    ├── sentinel-minimal/              # 哨兵轻量版（零依赖）
+    ├── sentinel-minimal/              # 哨兵轻量版（只扫描存档，不通知）
+    │   ├── README.md
     │   ├── SKILL.md
     │   ├── rules.md
     │   ├── prompts.md
     │   └── SETUP.md
     ├── sentinel-hermes/               # 哨兵 Hermes 版（Agent 定时值守，静默归档）
+    │   ├── README.md
+    │   ├── manifest.json              # 生财 SkillHub 清单
     │   ├── SKILL.md                   # 主入口（三版本对比表）
     │   ├── rules.md                   # 56 条实战坑位
     │   ├── prompts.md                 # 执行流程模板
     │   ├── SETUP.md                   # 安装配置指南
     │   ├── references/                # 批次统一整理方法论
-    │   └── scripts/                   # 5 个脚本（扫描/闸门/复查/欠账/校验）
+    │   └── scripts/                   # 5 个脚本（扫描/闸门/复查/宽扫/校验）
     ├── mycc/                          # 飞书远程操控后端
+    │   ├── README.md
     │   ├── SKILL.md
-    │   └── scripts/                   # 服务端代码
+    │   ├── .env.example               # 环境变量样例
+    │   ├── docs/images/               # 效果截图
+    │   └── scripts/                   # 服务端代码（Node.js，需 npm install）
     ├── book-tutor/                     # 读书陪读 AI 版（零依赖通用版）
+    │   ├── README.md
+    │   └── SKILL.md
     ├── planet-ops/                     # 知识星球运营（七步搭建 + 四模板）
+    │   ├── README.md
+    │   ├── SKILL.md
+    │   └── templates/                 # 四份模板
     ├── first-agent/                    # 从生活念头到第一个 AI 助理（四阶段 + 三模板）
-    │   └── SKILL.md                   # 七阶段陪读流程 + 模板 + 移植注意
+    │   ├── README.md
+    │   ├── manifest.json              # 生财 SkillHub 清单
+    │   ├── SKILL.md                   # 四阶段 + 三条铁律 + 移植注意
+    │   └── templates/                 # 三份模板
+    ├── skill-assistant/                # 把重复流程封装成 Skill 的脚手架
+    │   ├── README.md
+    │   └── SKILL.md
+    ├── tell-me/                        # 飞书通知脚本（不是 skill，一个 send.js）
+    │   ├── README.md
+    │   └── send.js
     └── tao-skill/                     # 涛哥系列
+        ├── README.md
         └── skills/
             ├── tao/                   # 中台入口
             ├── tao-startup/
@@ -309,7 +337,10 @@ xiaomo-skills/
             ├── tao-sell/
             ├── tao-growth/
             ├── tao-ip/
-            └── tao-network/
+            ├── tao-network/
+            ├── tao-eq/
+            ├── tao-ai/
+            └── tao-update/            # 从本仓库检查并更新 tao 系列
 ```
 
 ---
@@ -360,7 +391,6 @@ xiaomo-skills/
 - **GitHub**：[xiaomo-agi](https://github.com/xiaomo-agi)
 - **Twitter**：[@ChloeMo438858](https://x.com/ChloeMo438858)
 
-有问题？加好友备注"来自 GitHub"。
 
 ---
 
@@ -370,6 +400,6 @@ MIT — 随便用，注明出处就行。
 
 ---
 
-> **作者**：小mo | **版本**：v1.0 | 持续更新中
+> **作者**：小mo | **版本**：v1.2 | 持续更新中
 >
 > 有很多想法还在实现中，审查速度还没跟上 AI 创造的速度，欢迎大家收藏 Star ⭐

@@ -2,7 +2,7 @@
 name: book-tutor
 description: Use when user wants an AI reading tutor for a whole book.
 version: 1.0.0
-author: xiaomo (distilled from her jiaolian coach agent + kedaibiao reading agent SOPs)
+author: xiaomo-agi (distilled from a reading-coach agent SOP + a chapter-representative reading SOP)
 license: MIT
 platforms: [macos, linux, windows]
 metadata:

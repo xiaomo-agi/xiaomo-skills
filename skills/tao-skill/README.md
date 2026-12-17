@@ -29,9 +29,7 @@
 | 小宇宙 | [**平民创业手册**](https://www.xiaoyuzhoufm.com/podcast/60dacc5d25da4f997b8ba8ec) | 播客 |
 | 知识星球 | [**平民创业手册**](https://public.zsxq.com/groups/28511184484821) | 深度问答+社群 |
 
-> 微信：**tata4a**，备注"平民手册"，领取全套《平民创业手册》
->
-> 通过「**小mo推荐**」加入知识星球，领珍藏 Skill + 更多福利
+> 以上都是公开平台账号。
 
 ---
 
@@ -55,7 +53,7 @@
 | `tao-ip` | IP 思维——怎么定位、怎么做个人品牌、怎么起号 | `/tao-ip`、`怎么做IP`、`怎么定位` | `2.3.0` |
 | `tao-eq` | 情商/沟通思维——怎么沟通、怎么处理关系、怎么说话 | `/tao-eq`、`怎么沟通`、`情商` | `2.5.0` |
 | `tao-update` | tao skill 自动更新——从开源仓拉取最新版 skill | `/tao-update` | `1.1.0` |
-| `tao-ai` | AI 时代方法论——AI 怎么用、提示词、内容工厂、判断力 | `/tao-ai`、`AI 怎么用`、`提示词是不是不行` | `0.1.0-draft` |
+| `tao-ai` | AI 时代方法论——AI 怎么用、提示词、内容工厂、判断力 | `/tao-ai`、`AI 怎么用`、`提示词是不是不行` | `1.1.0` |
 
 > **官方唯一更新源**：https://github.com/xiaomo-agi/xiaomo-skills
 > 搬运版本不会自动更新，关注仓库获取最新版。
@@ -77,18 +75,21 @@
 
 ## 安装
 
-把 `skills/` 下的所有目录复制到你的 `.claude/skills/` 目录即可：
+从 [xiaomo-skills](https://github.com/xiaomo-agi/xiaomo-skills) 仓库拿，把 `skills/tao-skill/skills/` 下的目录复制到你的 `.claude/skills/`：
 
 ```bash
 # macOS / Linux
-cp -r skills/* ~/.claude/skills/
-
-# Windows
-xcopy /E /I skills\* %USERPROFILE%\.claude\skills\
-
-# 或项目级（推荐）
-cp -r skills/* /你的项目/.claude/skills/
+git clone https://github.com/xiaomo-agi/xiaomo-skills.git /tmp/xiaomo-skills
+cp -r /tmp/xiaomo-skills/skills/tao-skill/skills/* ~/.claude/skills/
 ```
+
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/xiaomo-agi/xiaomo-skills.git $env:TEMP\xiaomo-skills
+Copy-Item -Recurse $env:TEMP\xiaomo-skills\skills\tao-skill\skills\* $env:USERPROFILE\.claude\skills\
+```
+
+只想装一部分：只复制需要的那几个目录（比如只要 `tao` 和 `tao-traffic`）。零依赖，不需要安装任何东西。
 
 ---
 
@@ -98,7 +99,7 @@ cp -r skills/* /你的项目/.claude/skills/
 - 覆盖流量、内容、销售、创业、成长、人脉、IP、情商/沟通、AI 时代方法论 9 大维度
 - 每个 skill 包含：核心信念、思维模型、诊断流程、决策启发式、反模式、内联案例库
 
-**但请记住：** Skill 再好用，也只是框架。真正的判断力和手感，来自真人面对面的碰撞。能加微信的加微信，能进星球的进星球，别只跟 AI 聊。
+**但请记住：** Skill 再好用，也只是框架。真正的判断力和手感，来自真人面对面的碰撞。
 
 ---
 
@@ -106,7 +107,7 @@ cp -r skills/* /你的项目/.claude/skills/
 
 | 日期 | 版本 | 更新内容 |
 |---|---|---|
-| 2026-07-06 | `3.0.0` | tao skill v3 迭代：全系列双版本分流；`tao-content` 新增内容创作者 vs 内容服务者、AI 写作提示词边界；`tao-traffic` 新增穿越周期流量能力、敏感赛道曲线救国；`tao-sell` 新增销售团队提成制度、高客单客户承接风控、客户聊天记录回流 AI；新增 `tao-ai`（AI 时代方法论诊断，v0.1.0-draft） |
+| 2026-07-06 | `3.0.0` | tao skill v3 迭代：全系列双版本分流；`tao-content` 新增内容创作者 vs 内容服务者、AI 写作提示词边界；`tao-traffic` 新增穿越周期流量能力、敏感赛道曲线救国；`tao-sell` 新增销售团队提成制度、高客单客户承接风控、客户聊天记录回流 AI；新增 `tao-ai`（AI 时代方法论诊断，首发 v0.1.0-draft，现为 v1.1.0） |
 | 2026-05-26 | `1.1.0` | 新增 `tao-ip` 维度（个人品牌/IP 思维框架），中台同步支持调度；所有 skill 追加版本号和隐蔽署名 |
 | 2026-05-26 | `1.0.0` | 首发：tao 系列 7 个思维框架（流量、内容、销售、创业、成长、人脉 + 中台调度），全部接入追问机制 |
 

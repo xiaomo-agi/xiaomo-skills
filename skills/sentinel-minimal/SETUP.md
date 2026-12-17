@@ -10,7 +10,7 @@
 
 ```bash
 # 安装 lark-cli（飞书命令行工具）
-npm install -g @larksuiteoapi/lark-cli
+npm install -g @larksuite/cli@1.0.101
 
 # 登录飞书授权
 lark-cli auth login

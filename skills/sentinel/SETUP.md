@@ -10,8 +10,8 @@
 
 | 工具 | 用途 | 安装命令 |
 |---|---|---|
-| lark-cli | 读取飞书妙记、文档 | `npm install -g @larksuiteoapi/lark-cli` |
-| tell-me skill | 飞书通知 | 见下方配置 |
+| lark-cli | 读取飞书妙记、文档 | `npm install -g @larksuite/cli@1.0.101` |
+| tell-me（仓库内 `skills/tell-me/send.js`） | 飞书群机器人通知 | 见下方配置 |
 
 ### 1. 配置 lark-cli
 
@@ -52,28 +52,22 @@ lark-cli auth whoami
 lark-cli auth login --app-id <你的AppID> --app-secret <你的AppSecret>
 ```
 
-### 3. 配置 tell-me skill（飞书通知）
+### 3. 配置 tell-me（飞书通知）
 
 sentinel 扫描到有价值的录音后，通过 tell-me 发飞书通知。
 
 tell-me 配置步骤：
-1. 在飞书群里添加你的自建应用机器人
-2. 记录群聊的 `chat_id`
-3. 配置 tell-me skill 的 `config.json`：
+1. 想接收通知的飞书群，打开群设置
+2. 找到「群机器人」
+3. 添加一个「自定义机器人」，拿到它的 **Webhook 地址**，写进 `tell-me/config.json`（仓库里没带这个文件，自己建）：
 
 ```json
 {
-  "default_channel": "feishu",
-  "feishu": {
-    "chat_id": "你的群chat_id"
-  }
+  "webhook": "https://open.feishu.cn/open-apis/bot/v2/hook/你的webhook地址"
 }
 ```
 
-获取 chat_id 的方法：
-```bash
-lark-cli im chat +list --as user --format json
-```
+> 注意：`send.js` 只读 `webhook` 这一个字段，**不需要** `chat_id`，也不用把自建应用机器人拉进群。
 
 ---
 
@@ -196,7 +190,7 @@ metadata:
 |---|---|---|
 | `lark-cli auth login` 失败 | 网络或账号问题 | 检查梯子，确认飞书账号有开发者权限 |
 | 搜索妙记返回空 | 权限未开通 | 确认自建应用已发布，且有 `minutes:app` 权限 |
-| tell-me 通知发不出去 | chat_id 错误或 bot 不在群里 | 检查 chat_id，确认 bot 已加入目标群 |
+| tell-me 通知发不出去 | `config.json` 里 `webhook` 没配或配错 | 确认文件和 `send.js` 在同一目录，`webhook` 是完整的机器人 Webhook 地址 |
 | 逐字稿下载失败 | 录音无逐字稿 | 改用「文字记录」文档路径 |
 | 状态文件丢失 | WORKSPACE_DIR 被修改 | 检查 `rules.md` 中的 WORKSPACE_DIR 配置 |
 

@@ -2,7 +2,7 @@
 name: planet-ops
 description: Use when user wants to run a knowledge-planet (星球) on autopilot.
 version: 1.0.0
-author: xiaomo (distilled from her xingzhanggui 星球管家 agent SOP)
+author: xiaomo-agi (distilled from a knowledge-planet operator agent SOP)
 license: MIT
 platforms: [macos, linux, windows]
 metadata:
