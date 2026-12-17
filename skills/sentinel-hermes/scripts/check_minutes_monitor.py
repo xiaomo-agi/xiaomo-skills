@@ -43,6 +43,8 @@ def sh(*args):
     try:
         p = subprocess.run(args, capture_output=True, text=True, timeout=120,
                            env={**os.environ, "LARK_CLI_NO_PROXY": "1"})
+    except FileNotFoundError:
+        return "", "lark-cli 未安装或不在 PATH（先按 SETUP.md Step 0 安装并登录）"
     except subprocess.TimeoutExpired:
         return "", "timeout after 120s"
     return p.stdout, p.stderr

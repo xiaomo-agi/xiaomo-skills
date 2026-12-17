@@ -59,6 +59,8 @@ def pull(start, end, owner="me"):
             c += ["--page-token", token]
         try:
             p = subprocess.run(c, capture_output=True, text=True, timeout=120)
+        except FileNotFoundError:
+            raise SystemExit("lark-cli 未安装或不在 PATH（先按 SETUP.md Step 0 安装并登录）")
         except subprocess.TimeoutExpired:
             raise RuntimeError("timeout after 120s")
         if p.returncode != 0:

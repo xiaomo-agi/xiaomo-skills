@@ -192,6 +192,7 @@ python3 fact_check.py <某个档案.md> --source <合并源文件>
 
 | 现象 | 原因 | 修法 |
 |---|---|---|
+| 脚本打印「lark-cli 未安装或不在 PATH」 | Step 0 没做完 | 装 lark-cli 并 `lark-cli auth login`，再重跑；不要再往下配 cron |
 | 扫描没输出，但确实有录音 | 搜索索引滞后 | 加 `--live-hours 48` 拉线上搜索兜底；或用分段扫 |
 | 「too many tokens」 | `+detail` 一次超 50 个 | 分批，每批 ≤40 |
 | 单窗口恒返回 50 条 | API 硬截断 | 分段扫，每段实际返回 < 50 |
