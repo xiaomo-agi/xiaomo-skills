@@ -1,0 +1,26 @@
+{
+  "code": "first-agent",
+  "version": "1.1.0",
+  "type": "skill",
+  "source": "生财 SkillHub",
+  "url": "https://scys.com/skillhub/skills/skl_first-agent",
+  "displayName": "第一个 AI 助理 · 从念头到跑通",
+  "description": "AI 引导你把一个模糊需求挖成能跑起来的第一个 Agent：四问筛真需求、五步挖清验收标准、任务书+三件套模板、防吃灰的生长顺序。",
+  "examplePrompts": [
+    "我想做一个帮我盯竞品更新的 AI 助理，从哪开始",
+    "帮我判断这个做 agent 的念头值不值得现在动手",
+    "我第一个 AI 助理跑通了，帮我看看第二个该长在哪"
+  ],
+  "itCanHelpYou": [
+    "用四问判断一个「想做个 agent」的念头是不是真需求，防止做完吃灰",
+    "五步挖清对象、范围、频率、产出形态和验收标准，收口成任务书",
+    "提供念头仓库、任务书、agent 三件套三份模板，照着填就能用",
+    "给出多 agent 该不该拆的判断标准，避免一上来就搭体系"
+  ],
+  "dependsOn": [],
+  "runEvents": [
+    { "key": "signal_judged", "name": "念头判定完成", "when": "四问问完并给出真需求或放入念头仓库的判定后" },
+    { "key": "spec_written", "name": "任务书成稿", "when": "五步澄清完成并写出任务书、用户确认后" },
+    { "key": "agent_built", "name": "三件套写完", "when": "agent.md 三件套按模板写成后" }
+  ]
+}

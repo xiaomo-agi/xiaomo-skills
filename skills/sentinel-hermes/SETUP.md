@@ -21,7 +21,7 @@ python3 --version
 echo "${LARK_APP_ID:-未设置}" "${LARK_APP_SECRET:-未设置}"
 ```
 
-**没装 lark-cli** → 官方文档安装后重跑本步。
+**没装 lark-cli** → 它是飞书/Lark 官方命令行工具，npm 安装：`npm i -g @larksuite/cli@1.0.101`（本 skill 实测版本 1.0.100；更高版本未测）。
 
 ---
 
@@ -34,7 +34,7 @@ echo "${LARK_APP_ID:-未设置}" "${LARK_APP_SECRET:-未设置}"
 hermes skill install <repo-url>/skills/sentinel-hermes --profile <你的profile>
 
 # 方式二：从本地目录
-hermes skill install /path/to/xiaomo-skills/skills/sentinel-hermes --profile <你的profile>
+hermes skill install /path/to/skills/sentinel-hermes --profile <你的profile>
 ```
 
 装完验证：
@@ -142,6 +142,12 @@ hermes --profile <你的profile> cron add \
 - **不接任何消息下发通道**：agent 收工输出为空（静默）。本 skill 的定位就是只归档、不通知——结果去 `$SENTINEL_ARCHIVE/` 看。
 
 ### 验证 cron
+
+```bash
+hermes --profile <你的profile> cron list
+```
+
+> **计划任务说明（安装前请读）**：Step 4 会创建一个 Hermes 定时任务 `sentinel-deep-scan`，每小时第 5 分钟（7:05–23:05）扫描一次飞书妙记是否有新录音，只读妙记、只写你指定的本地归档目录，不发消息、不改 shell 配置、不提权。**这是可选步骤**——不挂 cron 也可以手动跑 `scripts/scan_minutes.py`。要卸载：`hermes --profile <你的profile> cron remove sentinel-deep-scan`。
 
 ```bash
 hermes --profile <你的profile> cron list

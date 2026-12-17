@@ -1,0 +1,27 @@
+{
+  "code": "sentinel-hermes",
+  "version": "1.1.0",
+  "type": "skill",
+  "source": "生财 SkillHub",
+  "url": "https://scys.com/skillhub/skills/skl_sentinel-hermes",
+  "displayName": "妙记哨兵 · 录音自动归档",
+  "description": "定时扫描飞书妙记新录音，自动拉逐字稿、归档全文、提炼待办/素材/金句到本地档案库，归档前机器核验数字防编造；静默不打扰，数据不出本机。",
+  "examplePrompts": [
+    "帮我扫一下飞书妙记有没有新录音，归档到本地",
+    "看看我有哪些妙记还没归档",
+    "帮我把今天妙记里的待办和金句提炼出来存到档案里"
+  ],
+  "itCanHelpYou": [
+    "定时扫描飞书妙记新录音并自动归档，不再手动一条条下载",
+    "每条录音提炼出待办、内容素材、金句，沉淀成可检索的本地档案库",
+    "归档前机器核验提炼里的数字是否来自逐字稿原文，防止 AI 编造",
+    "零 token 闸门：没有新录音时不唤醒 agent，不消耗额度"
+  ],
+  "dependsOn": [],
+  "runEvents": [
+    { "key": "scan_done", "name": "扫描完成", "when": "按天分段搜索妙记并按 token 去重后" },
+    { "key": "transcript_got", "name": "逐字稿取回", "when": "逐字稿成功落盘并确认有可读内容后" },
+    { "key": "fact_checked", "name": "数字核验通过", "when": "fact_check 退出码为 0 后" },
+    { "key": "archived", "name": "归档完成", "when": "档案写入归档目录并更新状态文件后" }
+  ]
+}
