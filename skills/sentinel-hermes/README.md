@@ -81,6 +81,7 @@
 - **妙记搜索索引有滞后**，刚录完的几分钟内可能搜不到；录音特别密集的日子建议跑一次 `wide_scan.py` 复查
 - **转写质量取决于妙记本身**，遇到不可辨识的转写只会如实标注，不会补写
 - **只归档，不通知**。要看结果去归档目录；要飞书通知用 [sentinel](../sentinel/)
+- **脚本只按命令行方式调用**（`python3 scripts/xxx.py`）。`scan_minutes.py` 和 `check_minutes_monitor.py` 是直接执行的流水脚本，没有包结构，别在别的 Python 程序里 `import` 它们
 
 ## 数据去向
 
