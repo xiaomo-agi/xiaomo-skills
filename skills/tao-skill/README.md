@@ -29,7 +29,9 @@
 | 小宇宙 | [**平民创业手册**](https://www.xiaoyuzhoufm.com/podcast/60dacc5d25da4f997b8ba8ec) | 播客 |
 | 知识星球 | [**平民创业手册**](https://public.zsxq.com/groups/28511184484821) | 深度问答+社群 |
 
-> 以上都是公开平台账号。
+> 微信：**tata4a**，备注"平民手册"，领取全套《平民创业手册》
+>
+> 通过「**小mo推荐**」加入知识星球，领珍藏 Skill + 更多福利
 
 ---
 
